@@ -21,30 +21,46 @@
 
 ## 2. Chức năng chính
 
-- Đăng ký và đăng nhập tài khoản.
-- Tạo, xem, chỉnh sửa và xóa công việc.
-- Phân loại công việc theo mức độ ưu tiên.
-- Quản lý trạng thái công việc bằng Kanban Board.
-- Kéo thả để thay đổi trạng thái công việc.
+### Xác thực người dùng
+- Đăng ký tài khoản.
+- Đăng nhập và đăng xuất.
+- Xác thực bằng JSON Web Token (JWT).
+- Mỗi tài khoản chỉ quản lý được công việc của mình.
+
+### Quản lý công việc
+- Tạo, xem chi tiết, chỉnh sửa và xóa công việc.
+- Phân loại theo mức độ ưu tiên: Thấp, Trung bình, Cao.
+- Quản lý trạng thái: Chưa bắt đầu, Đang thực hiện, Hoàn thành.
 - Tìm kiếm và lọc công việc.
 - Theo dõi thống kê và công việc sắp đến hạn.
 - Phân trang danh sách công việc.
 - Lưu trữ các công việc đã hoàn thành.
-- Mỗi tài khoản chỉ quản lý được công việc của mình.
+
+### Giao diện
+- Dashboard tổng quan.
+- Kanban Board với chức năng kéo thả.
+- Giao diện tiếng Việt.
+- Thiết kế responsive và dễ sử dụng.
 
 ## 3. Cấu trúc dự án
 
-```
+```text
 ask-management-system/
 ├── backend/
-│   ├── src/
 │   ├── database/
+│   │   └── migrations/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   └── utils/
 │   ├── .env.example
 │   └── package.json
 ├── public/
 ├── src/
+│   ├── assets/
 │   ├── components/
-│   ├── pages/
 │   ├── services/
 │   ├── types/
 │   ├── App.tsx
@@ -63,8 +79,8 @@ ask-management-system/
 ### Bước 1: Tải mã nguồn
 
 ```bash
-git clone <repository-url>
-cd ask-management-system
+git clone https://github.com/Lam-Minh480/Task-Management-System.git
+cd Task-Management-System
 ```
 
 ### Bước 2: Cài đặt Frontend
@@ -84,7 +100,7 @@ npm install
 
 ### Bước 4: Cấu hình môi trường
 
-Sao chép file `.env.example` thành `.env` trong thư mục `backend`, sau đó cập nhật các giá trị cấu hình phù hợp.
+Sao chép file `.env.example` thành `.env` trong thư mục `backend`, sau đó cập nhật các giá trị cấu hình.
 
 Ví dụ:
 
@@ -94,6 +110,8 @@ JWT_SECRET=your_secret_key
 JWT_EXPIRES_IN=1d
 ```
 
+Không sử dụng JWT secret mẫu trong môi trường production.
+
 ### Bước 5: Khởi tạo cơ sở dữ liệu
 
 Tại thư mục `backend`, chạy:
@@ -102,9 +120,19 @@ Tại thư mục `backend`, chạy:
 npm run db:migrate
 ```
 
-Lệnh này sẽ tạo các bảng cần thiết trong SQLite.
+Lệnh này tạo các bảng cần thiết trong SQLite.
 
-### Bước 6: Khởi chạy Backend
+### Bước 6: Tạo dữ liệu mẫu
+
+Sau khi khởi tạo cơ sở dữ liệu, chạy:
+
+```bash
+npm run db:seed
+```
+
+Lệnh này tạo tài khoản demo và một số công việc mẫu để trải nghiệm ứng dụng. Có thể chạy lại mà không tạo trùng tài khoản và các công việc mẫu đã có.
+
+### Bước 7: Khởi chạy Backend
 
 Tại thư mục `backend`:
 
@@ -118,7 +146,7 @@ Backend mặc định chạy tại:
 http://localhost:5000
 ```
 
-### Bước 7: Khởi chạy Frontend
+### Bước 8: Khởi chạy Frontend
 
 Mở một terminal khác tại thư mục gốc dự án:
 
@@ -132,7 +160,66 @@ Truy cập địa chỉ được Vite cung cấp, mặc định:
 http://localhost:5173
 ```
 
-## 5. Kiểm tra bản build
+## 5. Tài khoản demo
+
+Sau khi chạy lệnh seed, có thể đăng nhập bằng tài khoản sau:
+
+| Thông tin | Giá trị |
+|---|---|
+| Email | `demo@taskmanager.local` |
+| Password | `Demo123!` |
+
+Tài khoản demo có sẵn một số công việc ở các trạng thái khác nhau để kiểm tra các chức năng của ứng dụng.
+
+Đây là tài khoản phục vụ mục đích kiểm thử và trải nghiệm.
+
+## 6. API Documentation
+
+Các API được cung cấp thông qua Backend tại địa chỉ `http://localhost:5000`.
+
+### Authentication
+
+| Method | Endpoint | Mô tả |
+|---|---|---|
+| POST | `/api/auth/register` | Đăng ký tài khoản |
+| POST | `/api/auth/login` | Đăng nhập |
+
+### Tasks
+
+| Method | Endpoint | Mô tả |
+|---|---|---|
+| GET | `/api/tasks` | Lấy danh sách công việc |
+| POST | `/api/tasks` | Tạo công việc mới |
+| PUT | `/api/tasks/:id` | Cập nhật công việc |
+| DELETE | `/api/tasks/:id` | Xóa công việc |
+| GET | `/api/tasks/dashboard/stats` | Lấy thống kê Dashboard |
+
+### Tìm kiếm và lọc
+
+API danh sách công việc hỗ trợ các tham số truy vấn:
+
+- `search`: Tìm kiếm theo nội dung công việc.
+- `status`: Lọc theo trạng thái.
+- `priority`: Lọc theo mức độ ưu tiên.
+
+### Xác thực API
+
+Các API quản lý công việc yêu cầu JWT hợp lệ trong HTTP Authorization Header:
+
+```text
+Authorization: Bearer <token>
+```
+
+## 7. Cơ sở dữ liệu
+
+Dự án sử dụng SQLite để lưu trữ thông tin người dùng và công việc.
+
+- Migration được lưu trong `backend/database/migrations/`.
+- Cơ sở dữ liệu được tự động khởi tạo khi chạy migration.
+- Seed script tạo dữ liệu mẫu phục vụ kiểm thử.
+- Mỗi công việc được liên kết với tài khoản người dùng tương ứng.
+
+## 8. Kiểm tra bản build
 
 Tại thư mục gốc dự án:
 
@@ -140,16 +227,13 @@ Tại thư mục gốc dự án:
 npm run build
 ```
 
-## 6. Cơ sở dữ liệu
+## 9. Bảo mật
 
-Dự án sử dụng SQLite để lưu trữ thông tin người dùng và công việc. Cơ sở dữ liệu được khởi tạo thông qua các file migration trong Backend.
-
-## 7. Bảo mật
-
-- Mật khẩu được mã hóa bằng bcryptjs trước khi lưu vào cơ sở dữ liệu.
+- Mật khẩu được băm bằng bcryptjs trước khi lưu vào cơ sở dữ liệu.
 - Sử dụng JWT để xác thực người dùng.
 - Các API quản lý công việc yêu cầu token hợp lệ.
-- Người dùng chỉ có thể truy cập và quản lý công việc thuộc tài khoản của mình.
+- Kiểm tra quyền sở hữu công việc trước khi thực hiện thao tác.
+- Các file môi trường và database cá nhân không được đưa lên GitHub.
 
 ---
 
