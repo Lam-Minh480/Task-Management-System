@@ -237,4 +237,59 @@ npm run build
 
 ---
 
+## 10. Tổng kết chức năng
+
+### Các chức năng đã hoàn thành
+
+**1. Quản lý tài khoản**
+- Đăng ký tài khoản mới.
+- Đăng nhập và đăng xuất.
+- Mã hóa mật khẩu bằng bcrypt.
+- Xác thực người dùng bằng JWT.
+- Bảo vệ API và đảm bảo mỗi người dùng chỉ truy cập được công việc của mình.
+
+**2. Quản lý công việc**
+- Thêm, xem chi tiết, chỉnh sửa và xóa công việc.
+- Quản lý tiêu đề, mô tả, trạng thái, mức độ ưu tiên và hạn hoàn thành.
+- Cập nhật trạng thái công việc.
+
+**3. Tìm kiếm, lọc và phân trang**
+- Tìm kiếm công việc theo tiêu đề.
+- Lọc theo trạng thái và mức độ ưu tiên.
+- Phân trang danh sách công việc.
+
+**4. Dashboard và quản lý tiến độ**
+- Hiển thị tổng số công việc.
+- Thống kê công việc đã hoàn thành, đang thực hiện và chưa bắt đầu.
+- Hiển thị các công việc sắp đến hạn.
+- Bảng Kanban hỗ trợ kéo thả công việc giữa các trạng thái.
+- Trang công việc của tôi và kho lưu trữ công việc đã hoàn thành.
+
+**5. Backend và Database**
+- Xây dựng RESTful API bằng Node.js và Express.
+- Sử dụng SQLite để lưu trữ dữ liệu.
+- Có migration tạo bảng, khóa ngoại và các ràng buộc dữ liệu.
+- Có seed tạo tài khoản và dữ liệu mẫu.
+
+### Các chức năng chưa triển khai
+
+Các chức năng sau chưa được triển khai trong phạm vi dự án:
+
+- Docker Compose.
+- Unit Test và Integration Test.
+- Swagger/OpenAPI.
+- CI pipeline tự động chạy kiểm thử.
+- Triển khai ứng dụng lên nền tảng cloud.
+
+Đây là các chức năng mở rộng, không thuộc nhóm yêu cầu MVP bắt buộc của đề bài.
+
+### Hướng phát triển
+
+- Bổ sung kiểm thử tự động cho frontend và backend.
+- Hoàn thiện tài liệu API bằng Swagger/OpenAPI.
+- Triển khai ứng dụng lên môi trường trực tuyến.
+- Bổ sung Docker để đơn giản hóa quá trình cài đặt và khởi chạy.
+
+---
+
 **Task Management System**
